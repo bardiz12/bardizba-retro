@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: #0a0a0a;
+  --color-foreground: #00ff41;
+  --color-card: #0d1117;
+  --color-card-foreground: #00ff41;
+  --color-popover: #0d1117;
+  --color-popover-foreground: #00ff41;
+  --color-primary: #00ff41;
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: #1a1a2e;
+  --color-secondary-foreground: #00ff41;
+  --color-muted: #1a1a2e;
+  --color-muted-foreground: #00cc33;
+  --color-accent: #ff6600;
+  --color-accent-foreground: #0a0a0a;
+  --color-destructive: #ff0033;
+  --color-destructive-foreground: #0a0a0a;
+  --color-border: #00ff41;
+  --color-input: #1a1a2e;
+  --color-ring: #00ff41;
+  --color-chart-1: #00ff41;
+  --color-chart-2: #ff6600;
+  --color-chart-3: #00ccff;
+  --color-chart-4: #ff00ff;
+  --color-chart-5: #ffff00;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-sidebar-ring: #00ff41;
+  --color-sidebar-border: #00ff41;
+  --color-sidebar-accent-foreground: #00ff41;
+  --color-sidebar-accent: #1a1a2e;
+  --color-sidebar-primary-foreground: #0a0a0a;
+  --color-sidebar-primary: #00ff41;
+  --color-sidebar-foreground: #00ff41;
+  --color-sidebar: #0d1117;
+  --font-sans: "IBM Plex Mono", "Courier New", monospace;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    image-rendering: pixelated;
+  }
+}
+
+/* CRT Scanline Effect */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
+
+/* Glow effect for text */
+.text-glow {
+  text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 20px #00ff41;
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600, 0 0 20px #ff6600;
+}
+
+/* Blinking cursor */
+.blink {
+  animation: blink-animation 1s steps(2, start) infinite;
+}
+
+@keyframes blink-animation {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Pixel border */
+.pixel-border {
+  border: 2px solid #00ff41;
+  box-shadow: 
+    0 0 0 2px #0a0a0a,
+    0 0 0 4px #00ff41;
+}
+
+/* Retro card hover */
+.retro-card {
+  transition: all 0.2s ease;
+  border: 1px solid #00ff41;
+}
+
+.retro-card:hover {
+  box-shadow: 0 0 10px #00ff41, 0 0 20px rgba(0, 255, 65, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Terminal typing effect */
+.terminal-line::before {
+  content: "> ";
+  color: #00ff41;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  border: 1px solid #0a0a0a;
+}
+
+/* ASCII art container */
+.ascii-art {
+  font-size: 0.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  color: #00ff41;
+}
+
+@media (min-width: 640px) {
+  .ascii-art {
+    font-size: 0.65rem;
+  }
+}
