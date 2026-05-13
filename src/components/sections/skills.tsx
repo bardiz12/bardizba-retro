@@ -2,19 +2,23 @@ import { Badge } from "@/components/ui/badge";
 
 const skillCategories = [
   {
-    title: "languages",
+    title: "LANGUAGES",
+    icon: "⚔️",
     skills: ["Golang", "PHP", "JavaScript", "TypeScript", "Python", "SQL"],
   },
   {
-    title: "frameworks",
+    title: "FRAMEWORKS",
+    icon: "🛡️",
     skills: ["Laravel", "Swoole", "Vue.js", "React", "Next.js", "Express"],
   },
   {
-    title: "tools",
+    title: "TOOLS",
+    icon: "🔧",
     skills: ["Docker", "Git", "Redis", "PostgreSQL", "MySQL", "Linux"],
   },
   {
-    title: "practices",
+    title: "PRACTICES",
+    icon: "📜",
     skills: [
       "Clean Architecture",
       "REST API",
@@ -30,40 +34,32 @@ export function Skills() {
   return (
     <section id="skills" className="py-20 px-4 bg-card/30">
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-2xl font-bold text-primary text-glow mb-8">
-          {"## "}tech_stack.json
+        <h2 className="font-pixel text-[var(--color-nes-gold)] text-sm sm:text-base mb-8 nes-heading">
+          SKILL TREE
         </h2>
 
-        <div className="border border-primary/50 p-6 bg-card/50">
-          <pre className="text-xs text-muted-foreground mb-4">
-            {`{`}
-          </pre>
-
-          {skillCategories.map((category, idx) => (
-            <div key={category.title} className="mb-6 last:mb-0">
-              <p className="text-accent text-sm mb-2 ml-4">
-                &quot;{category.title}&quot;: [
-              </p>
-              <div className="flex flex-wrap gap-2 ml-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {skillCategories.map((category) => (
+            <div key={category.title} className="nes-card p-5">
+              <div className="flex items-center gap-2 mb-4 pb-3 border-b-2 border-[var(--color-nes-blue)]">
+                <span className="text-lg">{category.icon}</span>
+                <h3 className="font-pixel text-[var(--color-nes-gold)] text-[0.5rem]">
+                  {category.title}
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill) => (
                   <Badge
                     key={skill}
                     variant="outline"
-                    className="border-primary/50 text-foreground hover:bg-primary hover:text-background transition-colors cursor-default"
+                    className="border-[var(--color-nes-blue)] text-[var(--color-nes-white)] hover:bg-[var(--color-nes-blue)] hover:text-white transition-colors cursor-default text-xs"
                   >
                     {skill}
                   </Badge>
                 ))}
               </div>
-              <p className="text-accent text-sm mt-2 ml-4">
-                ]{idx < skillCategories.length - 1 ? "," : ""}
-              </p>
             </div>
           ))}
-
-          <pre className="text-xs text-muted-foreground">
-            {`}`}
-          </pre>
         </div>
       </div>
     </section>
