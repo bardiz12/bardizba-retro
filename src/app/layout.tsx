@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
+import { Press_Start_2P, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+
+const pressStart2P = Press_Start_2P({
+  variable: "--font-pixel",
+  subsets: ["latin"],
+  weight: ["400"],
+});
 
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-mono",
@@ -31,8 +37,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${ibmPlexMono.variable} font-mono antialiased`}>
-        <div className="crt-overlay" />
+      <body
+        className={`${pressStart2P.variable} ${ibmPlexMono.variable} font-mono antialiased`}
+      >
+        <div className="nes-grid-overlay" />
         {children}
       </body>
     </html>

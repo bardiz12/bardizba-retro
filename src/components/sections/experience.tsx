@@ -44,51 +44,61 @@ export function Experience() {
   return (
     <section id="experience" className="py-20 px-4">
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-2xl font-bold text-primary text-glow mb-8">
-          {"## "}work_history.log
+        <h2 className="font-pixel text-[var(--color-nes-gold)] text-sm sm:text-base mb-8 nes-heading">
+          QUEST LOG
         </h2>
 
         <div className="space-y-6">
           {experiences.map((exp, idx) => (
-            <div
-              key={idx}
-              className="border border-primary/50 p-6 bg-card/50 retro-card"
-            >
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                <h3 className="text-foreground font-bold text-lg">
-                  {exp.role}
+            <div key={idx} className="nes-card p-6">
+              {/* Company Name - PROMINENT */}
+              <div className="mb-3 pb-3 border-b-2 border-[var(--color-nes-blue)]">
+                <h3 className="font-pixel text-[var(--color-nes-gold)] text-[0.6rem] sm:text-xs">
+                  {exp.company}
                 </h3>
-                <span className="text-accent text-sm font-mono">
-                  {exp.period}
-                </span>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-2">
+                  <span className="text-[var(--color-nes-white)] font-bold text-sm">
+                    {exp.role}
+                  </span>
+                  <span className="text-[var(--color-nes-light-blue)] font-pixel text-[0.45rem] mt-1 sm:mt-0">
+                    {exp.period}
+                  </span>
+                </div>
+                <p className="text-muted-foreground text-xs mt-1">
+                  📍 {exp.location}
+                </p>
               </div>
 
-              <p className="text-muted-foreground text-sm mb-4">
-                <span className="text-primary">@</span> {exp.company} •{" "}
-                {exp.location}
-              </p>
+              {/* Quest Objectives */}
+              <div className="mb-4">
+                <p className="font-pixel text-[0.45rem] text-[var(--color-nes-green)] mb-2">
+                  OBJECTIVES COMPLETED:
+                </p>
+                <ul className="space-y-2">
+                  {exp.description.map((item, i) => (
+                    <li key={i} className="text-foreground text-sm flex items-start gap-2">
+                      <span className="text-[var(--color-nes-gold)] shrink-0">★</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              {/* Description */}
-              <ul className="space-y-1 mb-4">
-                {exp.description.map((item, i) => (
-                  <li key={i} className="text-foreground text-sm">
-                    <span className="text-accent mr-2">→</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Tech tags */}
-              <div className="flex flex-wrap gap-2 pt-3 border-t border-primary/20">
-                {exp.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="text-xs border border-primary/40 px-2 py-0.5 text-muted-foreground"
-                  >
-                    {t}
-                  </span>
-                ))}
+              {/* Equipment/Tech Used */}
+              <div className="pt-3 border-t-2 border-[var(--color-nes-blue)]/30">
+                <p className="font-pixel text-[0.45rem] text-muted-foreground mb-2">
+                  EQUIPMENT:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {exp.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="text-xs border-2 border-[var(--color-nes-blue)] px-2 py-0.5 text-[var(--color-nes-light-blue)] bg-[var(--color-nes-blue)]/10"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

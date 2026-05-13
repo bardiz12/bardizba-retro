@@ -1,72 +1,62 @@
 export function Hero() {
   return (
     <section className="min-h-screen flex items-center justify-center px-4 pt-16">
-      <div className="max-w-3xl w-full">
-        {/* ASCII Art Header */}
-        <div className="ascii-art mb-8 text-center overflow-hidden">
-          {`
- ██████╗  █████╗ ██████╗ ██████╗ ██╗███████╗██████╗  █████╗ 
- ██╔══██╗██╔══██╗██╔══██╗██╔══██╗██║╚══███╔╝██╔══██╗██╔══██╗
- ██████╔╝███████║██████╔╝██║  ██║██║  ███╔╝ ██████╔╝███████║
- ██╔══██╗██╔══██║██╔══██╗██║  ██║██║ ███╔╝  ██╔══██╗██╔══██║
- ██████╔╝██║  ██║██║  ██║██████╔╝██║███████╗██████╔╝██║  ██║
- ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝╚══════╝╚═════╝ ╚═╝  ╚═╝
-          `}
-        </div>
-
-        {/* Terminal-style intro */}
-        <div className="border border-primary/50 p-6 bg-card/50">
-          <div className="flex items-center gap-2 mb-4 border-b border-primary/30 pb-2">
-            <span className="w-3 h-3 bg-destructive inline-block" />
-            <span className="w-3 h-3 bg-accent inline-block" />
-            <span className="w-3 h-3 bg-primary inline-block" />
-            <span className="ml-2 text-muted-foreground text-xs">
-              bardizba@jakarta:~
-            </span>
+      <div className="max-w-3xl w-full text-center">
+        {/* NES Title Screen */}
+        <div className="mb-12">
+          {/* Pixel stars decoration */}
+          <div className="flex justify-center gap-4 mb-6">
+            <span className="pixel-star" />
+            <span className="pixel-star" />
+            <span className="pixel-star" />
           </div>
 
-          <div className="space-y-2 text-sm md:text-base">
-            <p className="text-muted-foreground">
-              <span className="text-primary">$</span> whoami
-            </p>
-            <p className="text-foreground text-glow text-lg md:text-xl font-bold">
-              Bardizba Z
-            </p>
+          <h1 className="font-pixel text-[var(--color-nes-gold)] text-xl sm:text-3xl md:text-4xl mb-4 leading-relaxed">
+            BARDIZBA Z
+          </h1>
 
-            <p className="text-muted-foreground mt-4">
-              <span className="text-primary">$</span> cat role.txt
-            </p>
-            <p className="text-foreground">
-              Lead Backend Developer
-            </p>
+          <div className="flex justify-center gap-4 mb-8">
+            <span className="pixel-star" />
+            <span className="pixel-star" />
+            <span className="pixel-star" />
+          </div>
+        </div>
 
-            <p className="text-muted-foreground mt-4">
-              <span className="text-primary">$</span> cat location.txt
-            </p>
-            <p className="text-foreground">
-              Jakarta, Indonesia 🇮🇩
-            </p>
+        {/* NES Dialog Box - Character Info */}
+        <div className="nes-dialog max-w-xl mx-auto text-left">
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <span className="text-[var(--color-nes-gold)] font-pixel text-[0.5rem] shrink-0 mt-1">
+                CLASS:
+              </span>
+              <span className="text-[var(--color-nes-white)] text-sm font-bold">
+                Lead Backend Developer
+              </span>
+            </div>
 
-            <p className="text-muted-foreground mt-4">
-              <span className="text-primary">$</span> cat intro.txt
-            </p>
-            <p className="text-foreground leading-relaxed">
+            <div className="flex items-start gap-3">
+              <span className="text-[var(--color-nes-gold)] font-pixel text-[0.5rem] shrink-0 mt-1">
+                BASE:
+              </span>
+              <span className="text-[var(--color-nes-white)] text-sm">
+                Jakarta, Indonesia 🇮🇩
+              </span>
+            </div>
+
+            <div className="nes-separator my-4" />
+
+            <p className="text-foreground text-sm leading-relaxed">
               Software Engineer with 6+ years of professional experience.
               Currently working as Lead Developer (Back-End) in a Financial
               Company. Passionate about solving real-world problems through
               code.
             </p>
-
-            <p className="text-muted-foreground mt-4">
-              <span className="text-primary">$</span>{" "}
-              <span className="blink">▊</span>
-            </p>
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="text-center mt-8 text-muted-foreground text-xs animate-bounce">
-          [ scroll down ]
+        {/* Press Start prompt */}
+        <div className="mt-10 font-pixel text-[0.6rem] text-[var(--color-nes-white)] blink-slow">
+          ▼ PRESS START ▼
         </div>
       </div>
     </section>
